@@ -56,7 +56,7 @@
 	
 <header><h1>719女书字转换器</h1></header>
 <div class="wrap">
-  <div class="home"><a href="#">华为云</a></div>
+  <div class="home"><a href="#">开源中国</a></div>
   <p class="tip">同一个汉字可能对应多个女书字，请从其中选择一个</p>
   <textarea id="input" placeholder="请输入汉字"></textarea>
   <div class="btn-row"><button id="btn">转换</button></div>
@@ -77,7 +77,7 @@ document.getElementById('btn').addEventListener('click', function(){
   var chars = Array.from(t).filter(function(c){ return /[\u4e00-\u9fa5]/.test(c); });
   if(!chars.length){ box.innerHTML='<p class="tip">请输入汉字</p>'; return; }
   box.innerHTML = chars.map(function(c){
-    return '<div class="card"><div class="nvshu-line">'+c+'</div><div class="hanzi">'+c+'</div></div>';
+    return '<div class="card"><div class="nvshu-line">''</div><div class="hanzi">'+c+'</div></div>';
   }).join('');
 });
 </script>
