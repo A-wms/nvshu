@@ -4,10 +4,10 @@
 
 <table width="100%" border="0" cellpadding="10" cellspacing="0">
   <tr>
-    <td width="35%" align="center" valign="middle">
-      <img src="sey.jpg" width="320" >
+    <td width="55%" align="center" valign="middle">
+      <img src="sey.jpg" width="240" >
     </td>
-       <td width="8%" valign="middle">
+       <td width="45%" valign="middle">
       ### 📖 女书经典歌曲《十二月有心归望毑》<br><br>
       女书是流传于湖南江永县的独特文字系统，<br>
       是世界上唯一由女性创造并使用的文字。<br><br>
@@ -25,10 +25,10 @@
 
 <table width="80%" border="0" cellpadding="10" cellspacing="0">
   <tr>
-    <td width="35%" align="center" valign="middle">
-      <img src="szx.jpg" width="180" >
+    <td width="55%" align="center" valign="middle">
+      <img src="szx.jpg" width="240" >
     </td>
-    <td width="8%" valign="middle">
+    <td width="45%" valign="middle">
       ### 📖 女书经典歌曲《十子香》<br><br>
       女书是流传于湖南江永县的独特文字系统，<br>
       是世界上唯一由女性创造并使用的文字。<br><br>
