@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>女书字转换器</title>
+  <style>
+    @font-face {
+      font-family: 'Nvshu';
+      src: url('./nvshu-Regular.woff2') format('woff2');
+      font-display: block;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: #f6f7f7;
+      color: #2b2b2b;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #0F9D76;
+      padding: 26px 16px;
+      text-align: center;
+    }
+    header h1 {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 0 1px 3px rgba(0,0,0,.22);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 22px 18px 0;
+      flex: 1 1 auto;
+    }
+
+    .tip {
+      text-align: center;
+      font-size: 16px;
+      color: #3c3c3c;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      font-size: 17px;
+      color: #222;
+      border: 1px solid #cfd6da;
+      border-radius: 4px;
+      background: #fdfdfd;
+      resize: vertical;
+      outline: none;
+      font-family: inherit;
+      box-shadow: 0 1px 2px rgba(0,0,0,.03);
+    }
+    textarea:focus {
+      border-color: #0F9D76;
+      background: #fff;
+    }
+
+    .btn-row {
+      text-align: center;
+      margin: 18px 0;
+    }
+    #btn {
+      padding: 9px 34px;
+      font-size: 16px;
+      color: #2f2f2f;
+      font-family: inherit;
+      background: #eceef0;
+      border: 1px solid #d6dade;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #btn:active { background: #dcdfe3; }
+
+    #result { padding-bottom: 8px; }
+
+    .card {
+      border: 1px solid #d3dade;
+      border-radius: 4px;
+      background: #fff;
+      padding: 14px 12px 16px;
+      margin-bottom: 14px;
+    }
+    .card.flash { animation: resultFlash 0.8s ease-out 1; }
+    @keyframes resultFlash {
+      0%, 55% { border-color: #f5a623; }
+      100% { border-color: #d3dade; }
+    }
+
+    .opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .opt {
+      text-align: center;
+      min-width: 64px;
+    }
+    .nvshu-line {
+      font-family: 'Nvshu', serif;
+      font-size: 46px;
+      line-height: 1.28;
+      color: #111;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    .empty {
+      text-align: center;
+      font-size: 15px;
+      color: #8a8a8a;
+      padding: 18px 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #6d6d6d;
+      padding: 18px 16px 26px;
+      line-height: 2;
+    }
+
+    @media (max-width: 420px) {
+      header h1 { font-size: 20px; letter-spacing: 1px; }
+      .tip { font-size: 15px; }
+      .nvshu-line { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>女书字转换器</h1></header>
+
+  <main class="wrap">
+    <p class="tip">输入文字后点击转换</p>
+
+    <textarea id="input" placeholder="请输入汉字" autocomplete="off" spellcheck="false"></textarea>
+
+    <div class="btn-row">
+      <button id="btn" type="button">转换</button>
+    </div>
+
+    <div id="result"></div>
+  </main>
+
+  <footer>
+    © 2025-2026 Nvshu Developers Workgroup
+  </footer>
+
+  <script>
+    var input = document.getElementById('input');
+    var box = document.getElementById('result');
+    var btn = document.getElementById('btn');
+
+    function renderText(text) {
+      var chars = Array.from(text).filter(function (c) {
+        return /[\u4e00-\u9fa5]/.test(c);
+      });
+
+      if (!chars.length) {
+        box.innerHTML = '<p class="empty">请输入汉字</p>';
+        return;
+      }
+
+      var out = chars.map(function (c) {
+        return '<div class="card"><div class="opts">' +
+          '<div class="opt"><div class="nvshu-line">' + c + '</div></div>' +
+          '</div></div>';
+      }).join('');
+
+      box.innerHTML = out;
+
+      var cards = box.querySelectorAll('.card');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.add('flash');
+      }
+    }
+
+    function doConvert() {
+      var text = (input.value || '').trim();
+      if (!text) {
+        box.innerHTML = '';
+        return;
+      }
+      renderText(text);
+    }
+
+    btn.addEventListener('click', doConvert);
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        doConvert();
+      }
+    });
+  </script>
+</body>
+</html>
